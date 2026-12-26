@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Explore interactive MongoDB demos built by Jeff Schmitz, from healthcare graph traversal to governed enterprise AI context.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MongoDB Interactive Demo Gallery">
+  <meta property="og:description" content="Explore native graph traversal and governed agent memory in your browser. Built by Jeff Schmitz.">
+  <meta property="og:url" content="https://jgschmitz.github.io/Interactive_Demos/">
+  <meta name="theme-color" content="#001E2B">
+  <title>MongoDB Interactive Demo Gallery | Jeff Schmitz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#001219;--panel:#061f28;--panel-deep:#031820;--line:#24414a;--muted:#a4bac2;--white:#f2faf7;--green:#00ed64;--green-pale:#c5f8d5;--purple:#c2acf7;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--sans:"Lexend Deca",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--white);font-family:var(--sans);line-height:1.5;min-width:0;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible{outline:3px solid var(--green);outline-offset:5px;border-radius:5px}
+    ::selection{background:var(--green);color:var(--bg)}
+    .wrap{max-width:1200px;margin:auto;padding-inline:32px}
+    header{border-bottom:1px solid rgba(147,191,200,.13)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:inline-flex;align-items:center;gap:11px;font-size:18px;font-weight:600;letter-spacing:-.7px}
+    .brand-logo{display:block;width:126px;height:auto;flex:0 0 auto}
+    .brand span:last-child{font-weight:400;color:#b0c1c5;font-size:14px;letter-spacing:-.2px;padding-left:12px;margin-left:2px;border-left:1px solid var(--line)}
+    .repo{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:13px;padding:10px 0}
+    .repo:hover{color:var(--green)}
+    .arrow{font-family:system-ui,sans-serif;line-height:1;display:inline-block;transition:transform .2s}
+    .repo:hover .arrow,.launch:hover .arrow{transform:translate(3px,-2px)}
+    main{position:relative;overflow:hidden}
+    .hero{padding-top:84px;padding-bottom:67px;position:relative;isolation:isolate}
+    .hero::before{position:absolute;content:"";width:700px;height:580px;top:-275px;right:-160px;background:radial-gradient(ellipse,#00ed6417,transparent 70%);pointer-events:none;z-index:-1}
+    .hero h1{margin:0 0 22px;font-size:clamp(38px,5.8vw,77px);letter-spacing:-.069em;line-height:1.08;font-weight:600;max-width:950px;text-wrap:balance}
+    .hero h1 em{font-style:normal;color:var(--green)}
+    .hero p{max-width:770px;margin:0;color:#b4c9cf;font-size:clamp(15px,1.6vw,18px);line-height:1.72;letter-spacing:-.02em}
+    .hero-meta{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap;margin-top:27px;font-size:12px;color:var(--muted)}
+    .hero-meta span{display:inline-flex;align-items:center;gap:7px}
+    .hero-meta span+span:before{content:"";width:3px;height:3px;background:#527078;border-radius:50%;margin-right:10px}
+    .status-dot{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px #00ed6477}
+    .gallery-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:17px;border-bottom:1px solid var(--line);padding-bottom:12px;gap:12px}
+    .gallery-head h2{font-size:16px;letter-spacing:-.25px;font-weight:500;margin:0}
+    .gallery-head span{font-size:12px;color:var(--muted);font-family:var(--mono)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+    .demo{min-width:0;position:relative;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:border-color .22s,transform .22s,box-shadow .22s;}
+    .demo:hover{border-color:#4a826e;transform:translateY(-3px);box-shadow:0 18px 45px rgba(0,0,0,.23)}
+    .visual{position:relative;height:242px;overflow:hidden;background:linear-gradient(135deg,#102139 0%,#101b31 45%,#061a25 100%);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:center;padding:19px}
+    .visual.ctx{background:radial-gradient(ellipse at 58% 4%,#0b4034 0%,#092b2c 35%,#061d26 75%)}
+    .visual::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55px;background:linear-gradient(transparent,#0012193d);pointer-events:none}
+    .viz-window{position:relative;width:100%;height:100%;max-width:480px;max-height:204px;background:#071924ef;border:1px solid #375060;border-radius:9px;overflow:hidden;box-shadow:0 12px 20px #0003}
+    .ctx .viz-window{border-color:#275748;background:#071c22}
+    .viz-top{height:31px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #29404b;padding:0 10px;color:#b4c8cc;font:9px var(--mono)}
+    .viz-lights{display:flex;gap:4px}
+    .viz-lights i{display:block;width:5px;height:5px;background:#53616b;border-radius:50%}
+    .viz-lights i:first-child{background:#86a4ad}
+    .viz-label{font:9px var(--mono);color:#b6a2dc}
+    .ctx .viz-label{color:var(--green)}
+    .graph-area{position:relative;height:calc(100% - 31px);margin:0 9px}
+    .graph-node{position:absolute;display:grid;place-items:center;z-index:2;text-align:center;gap:3px;transform:translate(-50%,-50%)}
+    .node-circle{display:grid;place-items:center;border:1px solid #9376dd;background:#221f40;color:#e2d4ff;font:15px var(--mono);width:32px;height:32px;border-radius:50%;box-shadow:0 0 0 4px #b398fa0c}
+    .node-name{font:9px var(--mono);color:#c4d0dc;white-space:nowrap;background:#071924be;padding:1px 3px;border-radius:2px}
+    .graph-node.provider .node-circle{width:47px;height:47px;font-size:19px;border-color:#00ed64;background:#073b30;color:#a4fbc4;box-shadow:0 0 0 7px #00ed6411,0 0 25px #00ed6420}
+    .provider{left:50%;top:48%}.n1{left:22%;top:23%}.n2{left:78%;top:23%}.n3{left:22%;top:76%}.n4{left:78%;top:76%}
+    .edge{position:absolute;left:50%;top:43%;height:1px;width:31%;transform-origin:left center;background:linear-gradient(90deg,#00ed6477,#aa96ed66);z-index:1}
+    .e1{transform:rotate(-159deg)}.e2{transform:rotate(-20deg)}.e3{transform:rotate(158deg)}.e4{transform:rotate(21deg)}
+    .memory-flow{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:11px;padding:12px 13px;height:calc(100% - 31px)}
+    .flow-row{display:grid;grid-template-columns:1fr 14px 1fr 14px 1fr;gap:3px;align-items:center}
+    .flow-step{min-width:0;border:1px solid #2d5156;border-radius:6px;background:#0b2b30;text-align:center;padding:8px 3px;min-height:51px;display:grid;gap:3px;place-items:center}
+    .flow-step strong{font-size:10px;font-weight:500;line-height:1.2;color:#e4f8ec}
+    .flow-step small{font-size:8px;color:#96b7b4;font-family:var(--mono);line-height:1.2}
+    .flow-step.policy{background:#0c3d33;border-color:#2bb867}
+    .flow-arrow{text-align:center;color:#54b57e;font-family:var(--mono);font-size:13px}
+    .memory-result{display:flex;align-items:center;gap:8px;justify-content:space-between;background:#06251e;border:1px solid #206844;border-radius:5px;padding:7px 8px;color:#9df4bb;font:9px var(--mono)}
+    .memory-result small{color:#8baba6;font-size:8px;white-space:nowrap}
+    .visual-caption{font:9px var(--mono);position:absolute;bottom:5px;right:8px;color:#63808d;z-index:2}
+    .demo-body{padding:26px 25px 24px;display:flex;flex-direction:column;flex:1;gap:0}
+    .category{font:11px var(--mono);letter-spacing:.06em;color:var(--purple);text-transform:uppercase;margin-bottom:9px}
+    .demo.context .category{color:var(--green)}
+    .demo h3{margin:0 0 11px;font-size:clamp(21px,2.6vw,29px);line-height:1.2;letter-spacing:-.045em;font-weight:600}
+    .description{margin:0 0 19px;line-height:1.65;font-size:14px;color:#b6c9ce;max-width:49ch}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 23px;padding:0;list-style:none}
+    .tags li{border:1px solid #35515c;background:#0c2830;color:#c0d4d9;font:11px var(--mono);padding:5px 8px;border-radius:5px;white-space:nowrap}
+    .card-actions{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:17px;border-top:1px solid var(--line)}
+    .launch{display:inline-flex;align-items:center;justify-content:center;gap:14px;padding:12px 18px;border-radius:7px;background:var(--green);color:#001e2b;font-size:13px;font-weight:600;transition:background .2s;white-space:nowrap}
+    .launch:hover{background:#89ffad}
+    .launch .arrow{font-size:19px}
+    .source{color:var(--muted);font-size:12px;white-space:nowrap}
+    .source:hover{color:var(--green)}
+    .author{margin-top:55px;padding:23px 0 30px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--line)}
+    .author strong{display:block;font-weight:500;font-size:14px}
+    .author p{font-size:12px;color:var(--muted);margin:5px 0 0}
+    .author .note{max-width:320px;text-align:right;font-size:12px;color:#91adb5}
+    @media(max-width:720px){.wrap{padding-inline:20px}.nav{height:66px}.brand{font-size:16px}.brand span:last-child{display:none}.repo{font-size:12px}.hero{padding-top:51px;padding-bottom:45px}.hero h1{font-size:clamp(38px,9vw,61px);letter-spacing:-.06em}.grid{grid-template-columns:1fr;gap:17px}.visual{height:225px;padding:15px}.demo-body{padding:23px 20px}.author{margin-top:36px;align-items:flex-start;flex-direction:column;gap:13px}.author .note{text-align:left;max-width:100%}}
+    @media(max-width:355px){.wrap{padding-inline:14px}.hero h1{font-size:36px}.hero-meta{gap:8px 12px}.hero-meta span+span:before{margin-right:2px}.repo{font-size:11px}.visual{padding:12px;height:210px}.flow-step strong{font-size:9px}.flow-step small{font-size:7px}.memory-flow{padding:10px 8px}.card-actions{gap:9px}.launch{padding:12px 13px;gap:9px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav wrap">
+      <a class="brand" href="./" aria-label="MongoDB Interactive Demo Gallery home"><img class="brand-logo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMTAyIiBoZWlnaHQ9IjI3OCIgdmlld0JveD0iMCAwIDExMDIgMjc4IiBmaWxsPSJub25lIj48cGF0aCBkPSJNODIuMzIyOSAyOC42NDQ0QzcxLjUzNjcgMTUuODQ2OSA2Mi4yNDg1IDIuODQ5NDUgNjAuMzUxIDAuMTQ5OTcxQzYwLjE1MTIgLTAuMDQ5OTkwMyA1OS44NTE1IC0wLjA0OTk5MDMgNTkuNjUxOCAwLjE0OTk3MUM1Ny43NTQyIDIuODQ5NDUgNDguNDY2MSAxNS44NDY5IDM3LjY3OTggMjguNjQ0NEMtNTQuOTAxOSAxNDYuNzIxIDUyLjI2MTMgMjI2LjQwNiA1Mi4yNjEzIDIyNi40MDZMNTMuMTYwMSAyMjcuMDA2QzUzLjk1OSAyMzkuMzAzIDU1Ljk1NjUgMjU3IDU1Ljk1NjUgMjU3SDU5Ljk1MTRINjMuOTQ2M0M2My45NDYzIDI1NyA2NS45NDM4IDIzOS40MDMgNjYuNzQyOCAyMjcuMDA2TDY3LjY0MTYgMjI2LjMwNkM2Ny43NDE0IDIyNi4zMDYgMTc0LjkwNSAxNDYuNzIxIDgyLjMyMjkgMjguNjQ0NFpNNTkuOTUxNCAyMjQuNjA2QzU5Ljk1MTQgMjI0LjYwNiA1NS4xNTc2IDIyMC41MDcgNTMuODU5MiAyMTguNDA3VjIxOC4yMDhMNTkuNjUxOCA4OS42MzI1QzU5LjY1MTggODkuMjMyNiA2MC4yNTExIDg5LjIzMjYgNjAuMjUxMSA4OS42MzI1TDY2LjA0MzYgMjE4LjIwOFYyMTguNDA3QzY0Ljc0NTMgMjIwLjUwNyA1OS45NTE0IDIyNC42MDYgNTkuOTUxNCAyMjQuNjA2WiIgZmlsbD0id2hpdGUiLz48cGF0aCBkPSJNMjYwLjUwMSAxOTcuNTg4TDIxNS44NDUgODkuMjk5MUwyMTUuNzQ1IDg5SDE4MS4wMDFWOTYuMjc5MUgxODYuNjA4QzE4OC4zMSA5Ni4yNzkxIDE4OS45MTIgOTYuOTc3IDE5MS4xMTQgOTguMTczNkMxOTIuMzE1IDk5LjM3MDIgMTkyLjkxNiAxMDAuOTY2IDE5Mi45MTYgMTAyLjY2MUwxOTEuOTE1IDIxMS42NDdDMTkxLjkxNSAyMTUuMDM3IDE4OS4xMTIgMjE3LjgyOSAxODUuNzA3IDIxNy45MjlMMTgwIDIxOC4wMjlWMjI1LjIwOEgyMTMuODQzVjIxOC4wMjlMMjEwLjMzOCAyMTcuOTI5QzIwNi45MzQgMjE3LjgyOSAyMDQuMTMgMjE1LjAzNyAyMDQuMTMgMjExLjY0N1YxMDguOTQzTDI1Mi43OTIgMjI1LjIwOEMyNTMuNDkyIDIyNi45MDMgMjU1LjA5NCAyMjggMjU2Ljg5NyAyMjhDMjU4LjY5OSAyMjggMjYwLjMwMSAyMjYuOTAzIDI2MS4wMDIgMjI1LjIwOEwzMDguNTYyIDExMS41MzVMMzA5LjI2MyAyMTEuNjQ3QzMwOS4yNjMgMjE1LjEzNyAzMDYuNDU5IDIxNy45MjkgMzAyLjk1NSAyMTguMDI5SDI5OS4zNVYyMjUuMjA4SDMzOVYyMTguMDI5SDMzMy41OTNDMzMwLjE4OSAyMTguMDI5IDMyNy4zODUgMjE1LjEzNyAzMjcuMjg1IDIxMS43NDdMMzI2Ljk4NSAxMDIuNzZDMzI2Ljk4NSA5OS4yNzA0IDMyOS43ODggOTYuNDc4NSAzMzMuMTkzIDk2LjM3ODhMMzM5IDk2LjI3OTFWODlIMzA1LjE1N0wyNjAuNTAxIDE5Ny41ODhaIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik01NzEuODY5IDIxNi45NTVDNTcwLjc2NCAyMTUuODQ5IDU3MC4xNjIgMjE0LjM0MiA1NzAuMTYyIDIxMi41MzNWMTU4LjY2M0M1NzAuMTYyIDE0OC40MTIgNTY3LjE1MSAxNDAuMzcyIDU2MS4xMjcgMTM0LjY0M0M1NTUuMjA1IDEyOC45MTUgNTQ2Ljk3MyAxMjYgNTM2LjczNCAxMjZDNTIyLjM3OCAxMjYgNTExLjAzNSAxMzEuODI5IDUwMy4xMDQgMTQzLjI4NkM1MDMuMDA0IDE0My40ODcgNTAyLjcwMyAxNDMuNTg4IDUwMi40MDIgMTQzLjU4OEM1MDIuMSAxNDMuNTg4IDUwMS45IDE0My4zODcgNTAxLjkgMTQzLjA4NUw0OTguMTg1IDEyOC43MTRINDkxLjk2MUw0NzYgMTM3Ljg1OVYxNDIuODg0SDQ4MC4xMTZDNDgyLjAyMyAxNDIuODg0IDQ4My42MjkgMTQzLjM4NyA0ODQuNzM0IDE0NC4zOTJDNDg1LjgzOCAxNDUuMzk3IDQ4Ni40NCAxNDYuOTA1IDQ4Ni40NCAxNDkuMDE1VjIxMi40MzJDNDg2LjQ0IDIxNC4yNDEgNDg1LjgzOCAyMTUuNzQ5IDQ4NC43MzQgMjE2Ljg1NEM0ODMuNjI5IDIxNy45NiA0ODIuMTI0IDIxOC41NjMgNDgwLjMxNyAyMTguNTYzSDQ3Ni4zMDFWMjI1Ljg5OUg1MTMuMDQyVjIxOC41NjNINTA5LjAyN0M1MDcuMjIgMjE4LjU2MyA1MDUuNzE0IDIxNy45NiA1MDQuNjEgMjE2Ljg1NEM1MDMuNTA2IDIxNS43NDkgNTAyLjkwMyAyMTQuMjQxIDUwMi45MDMgMjEyLjQzMlYxNzAuNjIzQzUwMi45MDMgMTY1LjI5NiA1MDQuMTA4IDE1OS45NyA1MDYuMzE3IDE1NC43NDRDNTA4LjYyNSAxNDkuNjE4IDUxMi4wMzggMTQ1LjI5NiA1MTYuNTU2IDE0MS45OEM1MjEuMDczIDEzOC42NjMgNTI2LjQ5NCAxMzcuMDU1IDUzMi43MTggMTM3LjA1NUM1MzkuNzQ1IDEzNy4wNTUgNTQ1LjA2NiAxMzkuMjY2IDU0OC4zNzggMTQzLjY4OEM1NTEuNjkxIDE0OC4xMTEgNTUzLjM5OCAxNTMuODM5IDU1My4zOTggMTYwLjY3M1YyMTIuNTMzQzU1My4zOTggMjE0LjM0MiA1NTIuNzk1IDIxNS44NDkgNTUxLjY5MSAyMTYuOTU1QzU1MC41ODcgMjE4LjA2IDU0OS4wODEgMjE4LjY2MyA1NDcuMjc0IDIxOC42NjNINTQzLjI1OVYyMjZINTgwVjIxOC42NjNINTc1Ljk4NUM1NzQuNDc5IDIxOC42NjMgNTczLjA3MyAyMTguMTYxIDU3MS44NjkgMjE2Ljk1NVoiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTkwNy41NDYgOTcuMjEyQzg5Ny4zOSA5MS44MDQxIDg4Ni4wMzkgODkgODczLjc5MiA4OUg4MjZWOTYuMzEwN0g4MzAuNjhDODMyLjQ3MiA5Ni4zMTA3IDgzNC4wNjUgOTcuMDExNyA4MzUuNjU4IDk4LjYxNEM4MzcuMTUyIDEwMC4xMTYgODM3Ljk0OCAxMDEuODE5IDgzNy45NDggMTAzLjYyMVYyMTEuMzc5QzgzNy45NDggMjEzLjE4MSA4MzcuMTUyIDIxNC44ODQgODM1LjY1OCAyMTYuMzg2QzgzNC4xNjUgMjE3Ljg4OCA4MzIuNDcyIDIxOC42ODkgODMwLjY4IDIxOC42ODlIODI2VjIyNkg4NzMuNzkyQzg4Ni4wMzkgMjI2IDg5Ny4zOSAyMjMuMTk2IDkwNy41NDYgMjE3Ljc4OEM5MTcuNzAxIDIxMi4zOCA5MjUuOTY2IDIwNC4zNjggOTMxLjk0IDE5NC4xNTRDOTM3LjkxNCAxODMuOTM5IDk0MSAxNzEuNjIxIDk0MSAxNTcuNkM5NDEgMTQzLjU4IDkzNy45MTQgMTMxLjM2MiA5MzEuOTQgMTIxLjA0N0M5MjUuODY2IDExMC42MzIgOTE3LjcwMSAxMDIuNjIgOTA3LjU0NiA5Ny4yMTJaTTkyMS43ODQgMTU3LjRDOTIxLjc4NCAxNzAuMjE5IDkxOS40OTQgMTgxLjAzNCA5MTUuMDEzIDE4OS43NDdDOTEwLjUzMyAxOTguNDYgOTA0LjU1OCAyMDQuOTY5IDg5Ny4xOSAyMDkuMTc1Qzg4OS44MjMgMjEzLjM4MiA4ODEuNjU4IDIxNS40ODUgODcyLjg5NiAyMTUuNDg1SDg2My4yMzhDODYxLjQ0NiAyMTUuNDg1IDg1OS44NTMgMjE0Ljc4NCA4NTguMjYgMjEzLjE4MUM4NTYuNzY2IDIxMS42NzkgODU1Ljk3IDIwOS45NzcgODU1Ljk3IDIwOC4xNzRWMTA2LjYyNkM4NTUuOTcgMTA0LjgyMyA4NTYuNjY3IDEwMy4yMjEgODU4LjI2IDEwMS42MThDODU5Ljc1MyAxMDAuMTE2IDg2MS40NDYgOTkuMzE1MSA4NjMuMjM4IDk5LjMxNTFIODcyLjg5NkM4ODEuNjU4IDk5LjMxNTEgODg5LjgyMyAxMDEuNDE4IDg5Ny4xOSAxMDUuNjI0QzkwNC41NTggMTA5LjgzIDkxMC41MzMgMTE2LjM0IDkxNS4wMTMgMTI1LjA1M0M5MTkuNDk0IDEzMy43NjUgOTIxLjc4NCAxNDQuNTgxIDkyMS43ODQgMTU3LjRaIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik0xMDUzLjk3IDE2NC43MTFDMTA0OS41NSAxNTkuNjAzIDEwNDEuMDIgMTU1LjI5NyAxMDMwLjk5IDE1Mi45OTNDMTA0NC44NCAxNDYuMDgzIDEwNTEuOTYgMTM2LjM2OSAxMDUxLjk2IDEyMy44NTFDMTA1MS45NiAxMTcuMDQxIDEwNTAuMTYgMTEwLjkzMiAxMDQ2LjU0IDEwNS43MjRDMTA0Mi45MyAxMDAuNTE3IDEwMzcuODEgOTYuMzEwNyAxMDMxLjI5IDkzLjQwNjRDMTAyNC43NiA5MC41MDIyIDEwMTcuMTMgODkgMTAwOC41IDg5SDk1NC40MDJWOTYuMzEwN0g5NTguNzE4Qzk2MC41MjQgOTYuMzEwNyA5NjIuMTMgOTcuMDExNyA5NjMuNzM2IDk4LjYxNEM5NjUuMjQyIDEwMC4xMTYgOTY2LjA0NSAxMDEuODE5IDk2Ni4wNDUgMTAzLjYyMVYyMTEuMzc5Qzk2Ni4wNDUgMjEzLjE4MSA5NjUuMjQyIDIxNC44ODQgOTYzLjczNiAyMTYuMzg2Qzk2Mi4yMzEgMjE3Ljg4OCA5NjAuNTI0IDIxOC42ODkgOTU4LjcxOCAyMTguNjg5SDk1NFYyMjZIMTAxMi43MkMxMDIxLjY1IDIyNiAxMDI5Ljk4IDIyNC40OTggMTAzNy41MSAyMjEuNDkzQzEwNDUuMDQgMjE4LjQ4OSAxMDUxLjA2IDIxNC4wODMgMTA1NS4zOCAyMDguMjc0QzEwNTkuNzkgMjAyLjQ2NiAxMDYyIDE5NS4zNTUgMTA2MiAxODcuMTQzQzEwNjEuOSAxNzguMzMgMTA1OS4yOSAxNzAuOTIgMTA1My45NyAxNjQuNzExWk05ODYuNjIxIDIxMy4yODFDOTg1LjExNSAyMTEuNzc5IDk4NC4zMTIgMjEwLjA3NyA5ODQuMzEyIDIwOC4yNzRWMTU5LjkwNEgxMDEyLjIyQzEwMjIuMDUgMTU5LjkwNCAxMDI5LjU4IDE2Mi40MDcgMTAzNC44IDE2Ny40MTRDMTA0MC4wMiAxNzIuNDIyIDEwNDIuNjMgMTc4LjkzMSAxMDQyLjYzIDE4Ni45NDNDMTA0Mi42MyAxOTEuNzUgMTA0MS40MiAxOTYuNDU3IDEwMzkuMjIgMjAwLjc2M0MxMDM2LjkxIDIwNS4xNyAxMDMzLjQ5IDIwOC42NzUgMTAyOC44OCAyMTEuMzc5QzEwMjQuMzYgMjE0LjA4MyAxMDE4Ljc0IDIxNS40ODUgMTAxMi4yMiAyMTUuNDg1SDk5MS42MzlDOTg5LjgzMyAyMTUuNTg1IDk4OC4yMjcgMjE0Ljg4NCA5ODYuNjIxIDIxMy4yODFaTTk4NC40MTMgMTQ5LjU4OFYxMDYuNjI2Qzk4NC40MTMgMTA0LjgyMyA5ODUuMTE1IDEwMy4yMjEgOTg2LjcyMSAxMDEuNjE4Qzk4OC4yMjcgMTAwLjExNiA5ODkuOTMzIDk5LjMxNTEgOTkxLjc0IDk5LjMxNTFIMTAwNC45OUMxMDE0LjUyIDk5LjMxNTEgMTAyMS41NSAxMDEuNzE5IDEwMjUuOTcgMTA2LjMyNUMxMDMwLjM4IDExMS4wMzIgMTAzMi41OSAxMTcuMDQxIDEwMzIuNTkgMTI0LjQ1MkMxMDMyLjU5IDEzMi4wNjMgMTAzMC40OCAxMzguMTcyIDEwMjYuMzcgMTQyLjc3OUMxMDIyLjI1IDE0Ny4yODUgMTAxNi4wMyAxNDkuNTg4IDEwMDcuOCAxNDkuNTg4SDk4NC40MTNaIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik00MzEuOTk5IDEzMi4zODdDNDI0LjMyOSAxMjguMTk2IDQxNS43NjMgMTI2IDQwNi41IDEyNkMzOTcuMjM3IDEyNiAzODguNTcxIDEyOC4wOTYgMzgxLjAwMSAxMzIuMzg3QzM3My4zMzEgMTM2LjU3OSAzNjcuMjU1IDE0Mi42NjcgMzYyLjc3MyAxNTAuMzUyQzM1OC4yOTEgMTU4LjAzNyAzNTYgMTY3LjAyIDM1NiAxNzdDMzU2IDE4Ni45OCAzNTguMjkxIDE5NS45NjMgMzYyLjc3MyAyMDMuNjQ4QzM2Ny4yNTUgMjExLjMzMyAzNzMuMzMxIDIxNy40MjEgMzgxLjAwMSAyMjEuNjEzQzM4OC42NzEgMjI1LjgwNCAzOTcuMjM3IDIyOCA0MDYuNSAyMjhDNDE1Ljc2MyAyMjggNDI0LjQyOSAyMjUuOTA0IDQzMS45OTkgMjIxLjYxM0M0MzkuNjY5IDIxNy40MjEgNDQ1Ljc0NSAyMTEuMzMzIDQ1MC4yMjcgMjAzLjY0OEM0NTQuNzA5IDE5NS45NjMgNDU3IDE4Ni45OCA0NTcgMTc3QzQ1NyAxNjcuMDIgNDU0LjcwOSAxNTguMDM3IDQ1MC4yMjcgMTUwLjM1MkM0NDUuNzQ1IDE0Mi41NjggNDM5LjY2OSAxMzYuNTc5IDQzMS45OTkgMTMyLjM4N1pNNDM5LjM3IDE3N0M0MzkuMzcgMTg5LjI3NiA0MzYuMzgyIDE5OS4yNTYgNDMwLjQwNSAyMDYuNDQyQzQyNC41MjkgMjEzLjYyOCA0MTYuNDYxIDIxNy4zMjEgNDA2LjUgMjE3LjMyMUMzOTYuNTQgMjE3LjMyMSAzODguNDcxIDIxMy42MjggMzgyLjU5NSAyMDYuNDQyQzM3Ni42MTggMTk5LjI1NiAzNzMuNjMgMTg5LjI3NiAzNzMuNjMgMTc3QzM3My42MyAxNjQuNzI0IDM3Ni42MTggMTU0Ljc0NCAzODIuNTk1IDE0Ny41NThDMzg4LjQ3MSAxNDAuMzcyIDM5Ni41NCAxMzYuNjc5IDQwNi41IDEzNi42NzlDNDE2LjQ2MSAxMzYuNjc5IDQyNC41MjkgMTQwLjM3MiA0MzAuNDA1IDE0Ny41NThDNDM2LjM4MiAxNTQuNzQ0IDQzOS4zNyAxNjQuNjI0IDQzOS4zNyAxNzdaIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik03ODQuOTk5IDEzMi4zODdDNzc3LjMyOSAxMjguMTk2IDc2OC43NjMgMTI2IDc1OS41IDEyNkM3NTAuMjM3IDEyNiA3NDEuNTcxIDEyOC4wOTYgNzM0LjAwMSAxMzIuMzg3QzcyNi4zMzEgMTM2LjU3OSA3MjAuMjU1IDE0Mi42NjcgNzE1Ljc3MyAxNTAuMzUyQzcxMS4yOTEgMTU4LjAzNyA3MDkgMTY3LjAyIDcwOSAxNzdDNzA5IDE4Ni45OCA3MTEuMjkxIDE5NS45NjMgNzE1Ljc3MyAyMDMuNjQ4QzcyMC4yNTUgMjExLjMzMyA3MjYuMzMxIDIxNy40MjEgNzM0LjAwMSAyMjEuNjEzQzc0MS42NzEgMjI1LjgwNCA3NTAuMjM3IDIyOCA3NTkuNSAyMjhDNzY4Ljc2MyAyMjggNzc3LjQyOSAyMjUuOTA0IDc4NC45OTkgMjIxLjYxM0M3OTIuNjY5IDIxNy40MjEgNzk4Ljc0NSAyMTEuMzMzIDgwMy4yMjcgMjAzLjY0OEM4MDcuNzA5IDE5NS45NjMgODEwIDE4Ni45OCA4MTAgMTc3QzgxMCAxNjcuMDIgODA3LjcwOSAxNTguMDM3IDgwMy4yMjcgMTUwLjM1MkM3OTguNzQ1IDE0Mi41NjggNzkyLjU2OSAxMzYuNTc5IDc4NC45OTkgMTMyLjM4N1pNNzkyLjM3IDE3N0M3OTIuMzcgMTg5LjI3NiA3ODkuMzgxIDE5OS4yNTYgNzgzLjQwNSAyMDYuNDQyQzc3Ny41MjggMjEzLjYyOCA3NjkuNDYgMjE3LjMyMSA3NTkuNSAyMTcuMzIxQzc0OS41MzkgMjE3LjMyMSA3NDEuNDcxIDIxMy42MjggNzM1LjU5NSAyMDYuNDQyQzcyOS42MTggMTk5LjI1NiA3MjYuNjMgMTg5LjI3NiA3MjYuNjMgMTc3QzcyNi42MyAxNjQuNjI0IDcyOS42MTggMTU0Ljc0NCA3MzUuNTk1IDE0Ny41NThDNzQxLjQ3MSAxNDAuMzcyIDc0OS41MzkgMTM2LjY3OSA3NTkuNSAxMzYuNjc5Qzc2OS40NiAxMzYuNjc5IDc3Ny41MjggMTQwLjM3MiA3ODMuNDA1IDE0Ny41NThDNzg5LjI4MiAxNTQuNzQ0IDc5Mi4zNyAxNjQuNjI0IDc5Mi4zNyAxNzdaIiBmaWxsPSJ3aGl0ZSIvPjxwYXRoIGQ9Ik02NDIuNjQgMTI2QzYzNC42MTQgMTI2IDYyNy4yOTIgMTI3LjcwNCA2MjAuNjcxIDEzMS4xMTNDNjE0LjA1IDEzNC41MjIgNjA4LjgzNCAxMzkuMTM1IDYwNS4xMjIgMTQ1LjA1QzYwMS40MTEgMTUwLjg2NSA1OTkuNTA1IDE1Ny4zODMgNTk5LjUwNSAxNjQuMzAxQzU5OS41MDUgMTcwLjUxNyA2MDAuOTA5IDE3Ni4yMzIgNjAzLjgxOCAxODEuMzQ2QzYwNi42MjcgMTg2LjI1OSA2MTAuNDM5IDE5MC4zNjkgNjE1LjI1NCAxOTMuNzc4TDYwMC45MDkgMjEzLjIzQzU5OS4xMDMgMjE1LjYzNiA1OTguOTAzIDIxOC44NDQgNjAwLjIwNyAyMjEuNDUxQzYwMS42MTEgMjI0LjE1OCA2MDQuMjE5IDIyNS43NjMgNjA3LjIyOSAyMjUuNzYzSDYxMS4zNDJDNjA3LjMyOSAyMjguNDcgNjA0LjExOSAyMzEuNjc4IDYwMS45MTIgMjM1LjQ4OEM1OTkuMzA0IDIzOS43OTkgNTk4IDI0NC4zMTEgNTk4IDI0OC45MjNDNTk4IDI1Ny41NDYgNjAxLjgxMiAyNjQuNjY1IDYwOS4zMzUgMjY5Ljk3OUM2MTYuNzU5IDI3NS4yOTMgNjI3LjE5MSAyNzggNjQwLjMzMiAyNzhDNjQ5LjQ2MSAyNzggNjU4LjE4OCAyNzYuNDk2IDY2Ni4xMTMgMjczLjU4OEM2NzQuMTM4IDI3MC42ODEgNjgwLjY1OCAyNjYuMzY5IDY4NS40NzMgMjYwLjc1NUM2OTAuMzg5IDI1NS4xNCA2OTIuODk3IDI0OC4zMjIgNjkyLjg5NyAyNDAuNTAxQzY5Mi44OTcgMjMyLjI4IDY4OS44ODcgMjI2LjQ2NCA2ODIuODY1IDIyMC44NUM2NzYuODQ3IDIxNi4xMzcgNjY3LjQxNyAyMTMuNjMxIDY1NS42OCAyMTMuNjMxSDYxNS41NTVDNjE1LjQ1NSAyMTMuNjMxIDYxNS4zNTQgMjEzLjUzIDYxNS4zNTQgMjEzLjUzQzYxNS4zNTQgMjEzLjUzIDYxNS4yNTQgMjEzLjMzIDYxNS4zNTQgMjEzLjIzTDYyNS43ODcgMTk5LjE5M0M2MjguNTk2IDIwMC40OTYgNjMxLjIwNCAyMDEuMjk4IDYzMy41MTEgMjAxLjc5OUM2MzUuOTE4IDIwMi4zMDEgNjM4LjYyNyAyMDIuNTAxIDY0MS42MzYgMjAyLjUwMUM2NTAuMDYzIDIwMi41MDEgNjU3LjY4NyAyMDAuNzk3IDY2NC4zMDcgMTk3LjM4OEM2NzAuOTI4IDE5My45NzkgNjc2LjI0NSAxODkuMzY3IDY4MC4wNTcgMTgzLjQ1MUM2ODMuODY4IDE3Ny42MzYgNjg1Ljc3NCAxNzEuMTE5IDY4NS43NzQgMTY0LjIwMUM2ODUuNzc0IDE1Ni43ODEgNjgyLjE2MyAxNDMuMjQ1IDY3Mi4zMzIgMTM2LjMyN0M2NzIuMzMyIDEzNi4yMjcgNjcyLjQzMyAxMzYuMjI3IDY3Mi40MzMgMTM2LjIyN0w2OTQgMTM4LjYzM1YxMjguNzA3SDY1OS40OTJDNjU0LjA3NSAxMjYuOTAyIDY0OC40NTggMTI2IDY0Mi42NCAxMjZaTTY1NC42NzcgMTg4Ljc2NUM2NTAuODY1IDE5MC43NyA2NDYuNzUyIDE5MS44NzMgNjQyLjY0IDE5MS44NzNDNjM1LjkxOSAxOTEuODczIDYzMCAxODkuNDY3IDYyNC45ODQgMTg0Ljc1NUM2MTkuOTY5IDE4MC4wNDIgNjE3LjQ2MSAxNzMuMTI0IDYxNy40NjEgMTY0LjMwMUM2MTcuNDYxIDE1NS40NzggNjE5Ljk2OSAxNDguNTU5IDYyNC45ODQgMTQzLjg0N0M2MzAgMTM5LjEzNSA2MzUuOTE5IDEzNi43MjggNjQyLjY0IDEzNi43MjhDNjQ2Ljg1MyAxMzYuNzI4IDY1MC44NjUgMTM3LjczMSA2NTQuNjc3IDEzOS44MzZDNjU4LjQ4OSAxNDEuODQyIDY2MS41OTkgMTQ0Ljk1IDY2NC4xMDcgMTQ5LjA2MUM2NjYuNTE0IDE1My4xNzIgNjY3LjgxOCAxNTguMjg1IDY2Ny44MTggMTY0LjMwMUM2NjcuODE4IDE3MC40MTcgNjY2LjYxNCAxNzUuNTMgNjY0LjEwNyAxNzkuNTQxQzY2MS42OTkgMTgzLjY1MiA2NTguNDg5IDE4Ni42NiA2NTQuNjc3IDE4OC43NjVaTTYyNy40OTIgMjI1LjY2Mkg2NTQuNjc3QzY2Mi4yMDEgMjI1LjY2MiA2NjcuMDE2IDIyNy4xNjYgNjcwLjIyNiAyMzAuMzc1QzY3My40MzYgMjMzLjU4MyA2NzUuMDQxIDIzNy44OTQgNjc1LjA0MSAyNDIuOTA4QzY3NS4wNDEgMjUwLjIyNyA2NzIuMTMyIDI1Ni4yNDMgNjY2LjMxNCAyNjAuNzU1QzY2MC40OTUgMjY1LjI2NyA2NTIuNjcxIDI2Ny41NzMgNjQzLjA0MSAyNjcuNTczQzYzNC42MTQgMjY3LjU3MyA2MjcuNTkyIDI2NS42NjggNjIyLjQ3NiAyNjIuMDU4QzYxNy4zNiAyNTguNDQ5IDYxNC43NTIgMjUyLjkzNCA2MTQuNzUyIDI0NS45MTZDNjE0Ljc1MiAyNDEuNTA0IDYxNS45NTYgMjM3LjM5MyA2MTguMzY0IDIzMy43ODRDNjIwLjc3MSAyMzAuMTc0IDYyMy42OCAyMjcuNTY3IDYyNy40OTIgMjI1LjY2MloiIGZpbGw9IndoaXRlIi8+PHBhdGggZD0iTTEwODIuMzUgMjI0LjMyN0MxMDgwLjM3IDIyMy4yNDQgMTA3OC44OCAyMjEuNjY5IDEwNzcuNjkgMjE5Ljc5OUMxMDc2LjYgMjE3LjgzMSAxMDc2IDIxNS43NjQgMTA3NiAyMTMuNUMxMDc2IDIxMS4yMzYgMTA3Ni42IDIwOS4wNzEgMTA3Ny42OSAyMDcuMjAxQzEwNzguNzggMjA1LjIzMiAxMDgwLjM3IDIwMy43NTYgMTA4Mi4zNSAyMDIuNjczQzEwODQuMzQgMjAxLjU5MSAxMDg2LjUyIDIwMSAxMDg5IDIwMUMxMDkxLjQ4IDIwMSAxMDkzLjY2IDIwMS41OTEgMTA5NS42NSAyMDIuNjczQzEwOTcuNjMgMjAzLjc1NiAxMDk5LjEyIDIwNS4zMzEgMTEwMC4zMSAyMDcuMjAxQzExMDEuNCAyMDkuMTY5IDExMDIgMjExLjIzNiAxMTAyIDIxMy41QzExMDIgMjE1Ljc2NCAxMTAxLjQgMjE3LjkyOSAxMTAwLjMxIDIxOS43OTlDMTA5OS4yMiAyMjEuNzY4IDEwOTcuNjMgMjIzLjI0NCAxMDk1LjY1IDIyNC4zMjdDMTA5My42NiAyMjUuNDA5IDEwOTEuNDggMjI2IDEwODkgMjI2QzEwODYuNjIgMjI2IDEwODQuMzQgMjI1LjQwOSAxMDgyLjM1IDIyNC4zMjdaTTEwOTQuNTYgMjIyLjg1QzEwOTYuMjQgMjIxLjk2NSAxMDk3LjQ0IDIyMC41ODcgMTA5OC40MyAyMTkuMDEyQzEwOTkuMzIgMjE3LjMzOSAxMDk5LjgyIDIxNS40NjkgMTA5OS44MiAyMTMuNDAyQzEwOTkuODIgMjExLjMzNSAxMDk5LjMyIDIwOS40NjUgMTA5OC40MyAyMDcuNzkxQzEwOTcuNTMgMjA2LjExOCAxMDk2LjI0IDIwNC44MzkgMTA5NC41NiAyMDMuOTUzQzEwOTIuODcgMjAzLjA2NyAxMDkxLjA4IDIwMi41NzUgMTA4OSAyMDIuNTc1QzEwODYuOTIgMjAyLjU3NSAxMDg1LjEzIDIwMy4wNjcgMTA4My40NCAyMDMuOTUzQzEwODEuNzYgMjA0LjgzOSAxMDgwLjU2IDIwNi4yMTcgMTA3OS41NyAyMDcuNzkxQzEwNzguNjggMjA5LjQ2NSAxMDc4LjE4IDIxMS4zMzUgMTA3OC4xOCAyMTMuNDAyQzEwNzguMTggMjE1LjQ2OSAxMDc4LjY4IDIxNy4zMzkgMTA3OS41NyAyMTkuMDEyQzEwODAuNDcgMjIwLjY4NSAxMDgxLjc2IDIyMS45NjUgMTA4My40NCAyMjIuODVDMTA4NS4xMyAyMjMuNzM2IDEwODYuOTIgMjI0LjIyOCAxMDg5IDIyNC4yMjhDMTA5MS4wOCAyMjQuMjI4IDEwOTIuOTcgMjIzLjgzNSAxMDk0LjU2IDIyMi44NVpNMTA4My42NCAyMTkuNDA2VjIxOC41MkwxMDgzLjg0IDIxOC40MjFIMTA4NC40NEMxMDg0LjYzIDIxOC40MjEgMTA4NC44MyAyMTguMzIzIDEwODQuOTMgMjE4LjIyNEMxMDg1LjEzIDIxOC4wMjggMTA4NS4xMyAyMTcuOTI5IDEwODUuMTMgMjE3LjczMlYyMDguNTc5QzEwODUuMTMgMjA4LjM4MiAxMDg1LjAzIDIwOC4xODUgMTA4NC45MyAyMDguMDg3QzEwODQuNzMgMjA3Ljg5IDEwODQuNjMgMjA3Ljg5IDEwODQuNDQgMjA3Ljg5SDEwODMuODRMMTA4My42NCAyMDcuNzkxVjIwNi45MDZMMTA4My44NCAyMDYuODA3SDEwODlDMTA5MC40OSAyMDYuODA3IDEwOTEuNTggMjA3LjEwMiAxMDkyLjQ3IDIwNy43OTFDMTA5My4zNyAyMDguNDggMTA5My43NiAyMDkuMzY2IDEwOTMuNzYgMjEwLjU0N0MxMDkzLjc2IDIxMS40MzMgMTA5My40NyAyMTIuMzE5IDEwOTIuNzcgMjEyLjkwOUMxMDkyLjA4IDIxMy41OTggMTA5MS4yOCAyMTMuOTkyIDEwOTAuMjkgMjE0LjA5MUwxMDkxLjQ4IDIxNC40ODRMMTA5My43NiAyMTguMTI2QzEwOTMuOTYgMjE4LjQyMSAxMDk0LjE2IDIxOC41MiAxMDk0LjQ2IDIxOC41MkgxMDk1LjA1TDEwOTUuMTUgMjE4LjYxOFYyMTkuNTA0TDEwOTUuMDUgMjE5LjYwMkgxMDkxLjk4TDEwOTEuNzggMjE5LjUwNEwxMDg4LjYgMjE0LjE4OUgxMDg3LjgxVjIxNy43MzJDMTA4Ny44MSAyMTcuOTI5IDEwODcuOTEgMjE4LjEyNiAxMDg4LjAxIDIxOC4yMjRDMTA4OC4yMSAyMTguNDIxIDEwODguMzEgMjE4LjQyMSAxMDg4LjUgMjE4LjQyMUgxMDg5LjFMMTA4OS4zIDIxOC41MlYyMTkuNDA2TDEwODkuMSAyMTkuNTA0SDEwODMuODRMMTA4My42NCAyMTkuNDA2Wk0xMDg4LjcgMjEzLjAwOEMxMDg5LjUgMjEzLjAwOCAxMDkwLjE5IDIxMi44MTEgMTA5MC41OSAyMTIuMzE5QzEwOTAuOTggMjExLjkyNSAxMDkxLjI4IDIxMS4yMzYgMTA5MS4yOCAyMTAuNDQ5QzEwOTEuMjggMjA5LjY2MSAxMDkxLjA4IDIwOS4wNzEgMTA5MC42OSAyMDguNTc5QzEwOTAuMjkgMjA4LjA4NyAxMDg5LjY5IDIwNy44OSAxMDg5IDIwNy44OUgxMDg4LjZDMTA4OC40IDIwNy44OSAxMDg4LjIxIDIwNy45ODggMTA4OC4xMSAyMDguMDg3QzEwODcuOTEgMjA4LjI4MyAxMDg3LjkxIDIwOC4zODIgMTA4Ny45MSAyMDguNTc5VjIxMy4wMDhIMTA4OC43WiIgZmlsbD0id2hpdGUiLz48L3N2Zz4=" alt="MongoDB" width="126" height="32"><span>Interactive Demos</span></a>
+      <a class="repo" href="https://github.com/jgschmitz/Interactive_Demos">GitHub repository <span class="arrow" aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <div class="wrap">
+      <section class="hero" aria-labelledby="hero-title">
+        <h1 id="hero-title">Explore MongoDB.<br><em>See it in action.</em></h1>
+        <p>Hands-on demonstrations of MongoDB application architectures and AI capabilities. Explore the data, see the queries, and experience the workflows directly in your browser.</p>
+        <div class="hero-meta"><span><i class="status-dot" aria-hidden="true"></i>Browser-based demos</span><span>No installation</span><span>No credentials required</span></div>
+      </section>
+
+      <section aria-labelledby="gallery-title">
+        <div class="gallery-head"><h2 id="gallery-title">Interactive demos</h2></div>
+        <div class="grid">
+          <article class="demo graph">
+            <div class="visual" role="img" aria-label="Illustrative graph showing a provider connected to networks, plans, specialties and locations.">
+              <div class="viz-window" aria-hidden="true">
+                <div class="viz-top"><div class="viz-lights"><i></i><i></i><i></i></div><span>Healthcare Graph Explorer</span><span class="viz-label">$graphLookup</span></div>
+                <div class="graph-area">
+                  <div class="edge e1"></div><div class="edge e2"></div><div class="edge e3"></div><div class="edge e4"></div>
+                  <div class="graph-node provider"><div class="node-circle">P</div><div class="node-name">Provider</div></div>
+                  <div class="graph-node n1"><div class="node-circle">N</div><div class="node-name">Network</div></div>
+                  <div class="graph-node n2"><div class="node-circle">L</div><div class="node-name">Location</div></div>
+                  <div class="graph-node n3"><div class="node-circle">H</div><div class="node-name">Health plan</div></div>
+                  <div class="graph-node n4"><div class="node-circle">S</div><div class="node-name">Specialty</div></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-body">
+              <div class="category">Graph &amp; relationships</div>
+              <h3>Healthcare Graph Explorer</h3>
+              <p class="description">Discover relationships across a healthcare provider directory, explore native graph traversal, and inspect the MongoDB aggregation behind each hop.</p>
+              <ul class="tags" aria-label="Capabilities"><li>$graphLookup</li><li>Aggregation</li><li>Provider relationships</li></ul>
+              <div class="card-actions">
+                <a class="launch" href="./healthcare_graphlookup.html" aria-label="Launch Healthcare Graph Explorer">Launch demo <span class="arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo context">
+            <div class="visual ctx" role="img" aria-label="Illustrative memory workflow where a request passes a consent check before authorized memory retrieval.">
+              <div class="viz-window" aria-hidden="true">
+                <div class="viz-top"><div class="viz-lights"><i></i><i></i><i></i></div><span>ContextCommand Explorer</span><span class="viz-label">CONTEXT</span></div>
+                <div class="memory-flow">
+                  <div class="flow-row">
+                    <div class="flow-step"><strong>AI agent</strong><small>Request</small></div><span class="flow-arrow">→</span>
+                    <div class="flow-step policy"><strong>Consent</strong><small>Policy check</small></div><span class="flow-arrow">→</span>
+                    <div class="flow-step"><strong>Memory</strong><small>MongoDB</small></div>
+                  </div>
+                  <div class="memory-result"><span>✓ Consent authorized</span><small>Memory retrieved</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-body">
+              <div class="category">Enterprise AI &amp; context</div>
+              <h3>ContextCommand Explorer</h3>
+              <p class="description">Explore governed, durable agent memory. See how authorization, caregiver delegation, and consent revocation control what an AI agent can retrieve.</p>
+              <ul class="tags" aria-label="Capabilities"><li>Agent memory</li><li>Consent</li><li>Vector search</li></ul>
+              <div class="card-actions">
+                <a class="launch" href="./contextcommand_explorer.html" aria-label="Launch ContextCommand Explorer">Launch demo <span class="arrow" aria-hidden="true">↗</span></a>
+                <a class="source" href="https://github.com/mongodb-developer/Command_Context">Source code <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="author">
+        <div><strong>Built by Jeff Schmitz</strong><p>Principal Solutions Architect, MongoDB</p></div>
+        <div class="note">Illustrative demos using simulated data. Built for exploration and education.</div>
+      </footer>
+    </div>
+  </main>
+</body>
+</html>
